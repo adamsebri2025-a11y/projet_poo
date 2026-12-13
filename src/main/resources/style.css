@@ -1,0 +1,25 @@
+.root { -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; -fx-font-size: 13px; }
+.fond-login { -fx-background-color: linear-gradient(to bottom right, #e8f5e9, #b2dfdb); }
+.fond-app { -fx-background-color: #f4f8f4; }
+.carte { -fx-background-color: white; -fx-background-radius: 14; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0, 0, 3); }
+.titre-login { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #1b5e20; }
+.sous-titre { -fx-text-fill: #607d8b; }
+.aide { -fx-text-fill: #78909c; -fx-font-size: 11px; }
+.message-erreur { -fx-text-fill: #c62828; }
+.bouton-principal { -fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand; -fx-padding: 8 16; }
+.bouton-principal:hover { -fx-background-color: #1b5e20; }
+.barre-haute { -fx-background-color: #1b5e20; }
+.titre-barre { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.utilisateur-barre { -fx-text-fill: #c8e6c9; }
+.menu { -fx-background-color: #263238; }
+.bouton-menu { -fx-background-color: transparent; -fx-text-fill: #eceff1; -fx-alignment: CENTER_LEFT; -fx-padding: 10 14; -fx-font-size: 14px; -fx-cursor: hand; }
+.bouton-menu:hover { -fx-background-color: #37474f; }
+.bouton-menu:selected { -fx-background-color: #2e7d32; -fx-text-fill: white; }
+.titre-page { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1b5e20; }
+.titre-section { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #37474f; }
+.carte-kpi { -fx-background-color: white; -fx-background-radius: 12; -fx-padding: 16; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2); }
+.kpi-valeur { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #2e7d32; }
+.kpi-libelle { -fx-text-fill: #546e7a; }
+.apercu { -fx-background-color: #e8f5e9; -fx-padding: 8; -fx-background-radius: 8; -fx-text-fill: #1b5e20; }
+.ligne-alerte { -fx-background-color: #fff3e0; }
+.ligne-alerte:selected { -fx-background-color: #ffb74d; }
