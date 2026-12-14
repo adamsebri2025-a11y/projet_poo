@@ -131,6 +131,9 @@ public class ActionsView implements Vue {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException("Saisissez une valeur numérique valide");
         }
+        if (!Double.isFinite(quantite)) {
+    throw new IllegalArgumentException("Saisissez une valeur numérique valide");
+}
         String description = champDescription.getText();
         return switch (comboType.getValue()) {
             case RECYCLAGE -> new ActionRecyclage(comboDechet.getValue(), quantite, description);
