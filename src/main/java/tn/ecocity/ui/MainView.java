@@ -24,7 +24,7 @@ public class MainView implements Vue {
     private final Map<String, Vue> vues = new LinkedHashMap<>();
 
     public MainView(Utilisateur utilisateur, Runnable surDeconnexion) {
-        vues.put("📊  Tableau de bord", new DashboardView());
+        vues.put("📊  Tableau de bord", new DashboardView(utilisateur));
         vues.put("🛰  Carte en direct", new CarteView(utilisateur));
         vues.put("🗺  Équipements", new EquipementsView(utilisateur));
         if (utilisateur instanceof Citoyen citoyen) {
