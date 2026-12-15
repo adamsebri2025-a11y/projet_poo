@@ -1,5 +1,7 @@
 package tn.ecocity.ui;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.Map;
 
 import javafx.beans.property.SimpleStringProperty;
@@ -9,25 +11,33 @@ import javafx.scene.chart.BarChart;
 import javafx.scene.chart.CategoryAxis;
 import javafx.scene.chart.NumberAxis;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.stage.FileChooser;
 import javafx.scene.layout.VBox;
+import tn.ecocity.export.RapportPdf;
 import tn.ecocity.model.Citoyen;
 import tn.ecocity.model.StatutSignalement;
+import tn.ecocity.model.Utilisateur;
 import tn.ecocity.service.EcoCityService;
 
 /** Écran 2 : indicateurs clés, utilisation des équipements et classement des citoyens. */
 public class DashboardView implements Vue {
     private final EcoCityService service = EcoCityService.getInstance();
+    private final Utilisateur utilisateur;
+    private final Label messageExport = new Label();
     private final VBox racine = new VBox(18);
     private final HBox kpis = new HBox(16);
     private final BarChart<String, Number> graphique;
     private final TableView<Citoyen> classement = new TableView<>();
 
-    public DashboardView() {
+    public DashboardView(Utilisateur utilisateur) {
+        this.utilisateur = utilisateur;
         CategoryAxis axeX = new CategoryAxis();
         NumberAxis axeY = new NumberAxis(0, 100, 20);
         axeY.setLabel("Utilisation moyenne (%)");
@@ -62,7 +72,34 @@ public class DashboardView implements Vue {
         VBox.setVgrow(bas, Priority.ALWAYS);
 
         racine.setPadding(new Insets(22));
-        racine.getChildren().addAll(titre, kpis, bas);
+        Button exporter = new Button("📄 Exporter en PDF");
+        exporter.getStyleClass().add("bouton-principal");
+        exporter.setOnAction(e -> exporterPdf());
+        Region espace = new Region();
+        HBox.setHgrow(espace, Priority.ALWAYS);
+        HBox entete = new HBox(12, titre, espace, exporter);
+        entete.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        messageExport.setWrapText(true);
+
+        racine.getChildren().addAll(entete, messageExport, kpis, bas);
+    }
+
+    /** Demande l'emplacement du fichier puis génère le rapport PDF. */
+    private void exporterPdf() {
+        FileChooser choix = new FileChooser();
+        choix.setTitle("Enregistrer le rapport PDF");
+        choix.getExtensionFilters().add(new FileChooser.ExtensionFilter("Document PDF", "*.pdf"));
+        choix.setInitialFileName("rapport_ecocity.pdf");
+        File fichier = choix.showSaveDialog(racine.getScene().getWindow());
+        if (fichier == null) return; // annulé par l'utilisateur
+        try {
+            RapportPdf.generer(service, utilisateur, fichier.toPath());
+            messageExport.setStyle("-fx-text-fill: #2e7d32;");
+            messageExport.setText("✔ Rapport enregistré : " + fichier.getAbsolutePath());
+        } catch (IOException ex) {
+            messageExport.setStyle("-fx-text-fill: #c62828;");
+            messageExport.setText("Erreur lors de l'export : " + ex.getMessage());
+        }
     }
 
     private VBox carteKpi(String valeur, String libelle) {
